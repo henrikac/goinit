@@ -24,11 +24,13 @@ func ExampleNewLicensesListCmd() {
 
 	fmt.Println(buff.String())
 	// Output:
+	// 0BSD
 	// Apache
 	// BSD2
 	// BSD3
 	// GPL2
 	// GPL3
+	// ISC
 	// MIT
 }
 
@@ -43,6 +45,8 @@ func TestLicensesRead(t *testing.T) {
 		LicenseName   string
 		ExpectedTitle string
 	}{
+		{LicenseName: "0bsd", ExpectedTitle: "BSD Zero Clause License"},
+		{LicenseName: "isc", ExpectedTitle: "ISC License"},
 		{LicenseName: "mit", ExpectedTitle: "The MIT License (MIT)"},
 		{LicenseName: "gpl3", ExpectedTitle: "GNU GENERAL PUBLIC LICENSE"},
 		{LicenseName: "bsd2", ExpectedTitle: "BSD 2-Clause License"},
